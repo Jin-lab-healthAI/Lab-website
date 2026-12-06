@@ -80,3 +80,20 @@ collaborators:
   - {name: "UMaine GSBSE", detail: "Graduate training in biomedical engineering"}
 
 footer_note: ""   # small note in the footer, lower right (empty = none)
+
+# "About the Lab" block on the home page (one entry per paragraph)
+about:
+  title: "About the Lab"
+  paragraphs:
+    - >
+      The mission of our lab is to apply and adapt novel artificial intelligence model
+      architectures to solve clinical problems. We are a new lab in the Center for Molecular
+      Medicine, MaineHealth Institute for Research, directed by Dr. Qingchu Jin. We work with
+      multiple clinical data modalities including methylation data, electronic health records
+      and high-frequency waveforms. We partner with clinicians and experimental biologists to
+      develop early diagnosis tools with the aim of improving patient care.
+    - >
+      We value translation. We develop methods to make AI prediction more reliable,
+      generalizable, deployable and feasible to apply in routine patient care. As a part of
+      MaineHealth, we are fortunate to have access to clinical resources that allow us to test
+      our bold clinical AI ideas in the real-world settings.

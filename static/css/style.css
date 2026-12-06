@@ -9,9 +9,9 @@
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --accent: #5ce1c8;
+  --accent: #7cc4ff;
   --accent-2: #ff8f4a;
-  --accent-3: #86a5ff;
+  --accent-3: #b3d4ff;
 
   --wrap: 1180px;
   --r-sm: 10px;
@@ -32,6 +32,7 @@ html[data-theme="dark"] {
   --line: rgba(255, 255, 255, .10);
   --line-hi: rgba(255, 255, 255, .22);
   --glow: color-mix(in oklab, var(--accent) 26%, transparent);
+  --btn-primary: #3a78b5;
   --img-bg: #ffffff;
   color-scheme: dark;
 }
@@ -46,10 +47,11 @@ html[data-theme="light"] {
   --muted: #5c6b7f;
   --line: rgba(9, 20, 36, .10);
   --line-hi: rgba(9, 20, 36, .22);
-  --accent: #00937c;
+  --accent: #1f78c8;
   --accent-2: #d8631a;
-  --accent-3: #3d5ccc;
+  --accent-3: #5a9be6;
   --glow: color-mix(in oklab, var(--accent) 16%, transparent);
+  --btn-primary: #2f679c;
   --img-bg: #ffffff;
   --shadow: 0 20px 44px -28px rgba(12, 24, 40, .38);
   color-scheme: light;
@@ -79,7 +81,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .skip { position: absolute; left: -9999px; }
-.skip:focus { left: 1rem; top: 1rem; z-index: 99; background: var(--accent); color: #04120f; padding: .6rem 1rem; border-radius: var(--r-sm); }
+.skip:focus { left: 1rem; top: 1rem; z-index: 99; background: var(--accent); color: #06142a; padding: .6rem 1rem; border-radius: var(--r-sm); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 /* ---------- animated background ---------- */
@@ -110,7 +112,9 @@ html[data-theme="light"] .bg-blob { opacity: .16; }
 .nav.is-stuck { border-bottom-color: var(--line); background: color-mix(in oklab, var(--bg) 92%, transparent); }
 .nav__inner { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; display: flex; align-items: center; gap: 1.5rem; padding: .9rem 0; }
 .brand { display: flex; align-items: center; gap: .7rem; margin-right: auto; }
-.brand__mark svg { width: 40px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.brand__mark svg { width: 30px; height: 30px; display: block; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.brand__mark circle { fill: var(--accent); stroke: none; }
+.brand__mark .brand__links { stroke-width: 1.4; opacity: .8; }
 .brand__name { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; display: block; font-size: 1.06rem; }
 .brand__sub { font-size: .68rem; color: var(--muted); letter-spacing: .07em; text-transform: uppercase; display: block; }
 .brand__sep { opacity: .6; }
@@ -144,8 +148,8 @@ html[data-theme="light"] .icon-sun { display: none; }
 }
 .btn__arrow { transition: transform .25s var(--ease); }
 .btn:hover .btn__arrow { transform: translateX(4px); }
-.btn--primary { background: var(--accent); color: #04120f; border-color: transparent; box-shadow: 0 12px 34px -14px var(--glow); }
-.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 18px 42px -14px var(--glow); }
+.btn--primary { background: var(--btn-primary); color: #ffffff; border-color: transparent; box-shadow: 0 10px 26px -16px var(--btn-primary); }
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -14px var(--btn-primary); }
 .btn--ghost { background: var(--panel); color: var(--text); }
 .btn--ghost:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--text-strong); }
 
@@ -163,7 +167,7 @@ html[data-theme="light"] .icon-sun { display: none; }
    on the gradient line. */
 .hero__line { display: block; animation: rise 1s var(--ease) backwards; animation-delay: calc(.1s + var(--i) * .12s); }
 @keyframes rise { from { opacity: 0; transform: translateY(.34em); } }
-.hero__title .hero__line:last-child { background: linear-gradient(100deg, var(--accent), var(--accent-3) 60%, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero__title .hero__line:last-child { color: inherit; }
 .hero__blurb { max-width: 62ch; font-size: 1.1rem; color: var(--muted); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
 
@@ -281,7 +285,7 @@ html[data-theme="light"] .icon-sun { display: none; }
 .filters { display: flex; flex-wrap: wrap; gap: .45rem; }
 .chip { font-family: var(--font-mono); font-size: .76rem; text-transform: uppercase; letter-spacing: .09em; padding: .45rem 1rem; border-radius: 100px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; transition: .2s; }
 .chip:hover { border-color: var(--line-hi); color: var(--text); }
-.chip.is-active { background: var(--accent); color: #04120f; border-color: transparent; }
+.chip.is-active { background: var(--accent); color: #06142a; border-color: transparent; }
 .search input { font-family: var(--font-body); font-size: .92rem; padding: .6rem 1.1rem; width: min(320px, 70vw); border-radius: 100px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
 .search input::placeholder { color: var(--muted); }
 .pubyear { margin-bottom: 2.6rem; }
@@ -493,3 +497,21 @@ html[data-theme="light"] .icon-sun { display: none; }
 .opening__apply { align-self: flex-start; margin-top: auto; }
 .opening p { margin-bottom: 1.1rem; }
 .btn--sm { padding: .55rem 1.1rem; font-size: .88rem; }
+.section--join-top { padding-top: 2rem; }
+
+/* Home hero: MHIR building photo behind the headline, faded into the page */
+.hero--photo { overflow: hidden; isolation: isolate; }
+.hero--photo::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: url("../img/mhir-exterior.jpg") center 55% / cover no-repeat;
+}
+.hero--photo::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, var(--bg) 0%, color-mix(in oklab, var(--bg) 88%, transparent) 38%, color-mix(in oklab, var(--bg) 45%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in oklab, var(--bg) 30%, transparent) 0%, transparent 40%, var(--bg) 100%);
+}
+@media (max-width: 760px) {
+  .hero--photo::after { background: linear-gradient(180deg, color-mix(in oklab, var(--bg) 70%, transparent), var(--bg)); }
+}
+html[data-theme="light"] .chip.is-active { color: #ffffff; }

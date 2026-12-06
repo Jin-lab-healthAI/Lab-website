@@ -3,19 +3,6 @@
 
 {% block content %}
 
-<section class="page-head">
-  <div class="wrap">
-    <p class="kicker reveal">Research</p>
-    <h1 class="page-head__title reveal" style="--d: .08s">Models that are accurate, safe, interpretable, and biologically meaningful.</h1>
-    <p class="page-head__lede reveal" style="--d: .16s">{{ research.intro }}</p>
-    <nav class="jump reveal" style="--d: .24s" aria-label="Jump to research field">
-      {% for p in research.fields %}
-      <a href="#{{ p.id }}">{{ p.title }}</a>
-      {% endfor %}
-    </nav>
-  </div>
-</section>
-
 {% for p in research.fields %}
 <section class="section program{% if loop.index0 % 2 == 1 %} section--alt{% endif %}" id="{{ p.id }}" data-accent="{{ p.accent }}">
   <div class="wrap">
