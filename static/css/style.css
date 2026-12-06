@@ -113,6 +113,9 @@ html[data-theme="light"] .bg-blob { opacity: .16; }
 .brand__mark svg { width: 40px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
 .brand__name { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; display: block; font-size: 1.06rem; }
 .brand__sub { font-size: .68rem; color: var(--muted); letter-spacing: .07em; text-transform: uppercase; display: block; }
+.brand__sep { opacity: .6; }
+/* On narrow screens, put the two affiliations on their own lines. */
+@media (max-width: 720px) { .brand__dept, .brand__inst { display: block; } .brand__sep { display: none; } }
 .nav__links { display: flex; gap: 1.6rem; font-size: .94rem; font-weight: 500; }
 .nav__links a { position: relative; color: var(--muted); transition: color .2s; }
 .nav__links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -5px; height: 2px; background: var(--accent); transition: right .3s var(--ease); }
@@ -229,10 +232,13 @@ html[data-theme="light"] .icon-sun { display: none; }
 .approach__item p { font-size: .93rem; color: var(--muted); margin: 0; }
 
 /* ---------- program detail ---------- */
-.program__head { max-width: 74ch; margin-bottom: 2.5rem; }
+.program__head { margin-bottom: 2.5rem; }
 .program__lede { font-size: 1.12rem; color: var(--text); }
 .program[data-accent="amber"] { --accent: var(--accent-2); }
 .program__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.6rem, 4vw, 3.4rem); align-items: start; }
+.program__grid--solo { grid-template-columns: minmax(0, 1fr); }
+/* Without figures: text spans the full width; projects sit below as a row of cards. */
+.program__grid--solo .program__projects .projects { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.4rem; }
 .program__prose p { color: var(--muted); }
 .program__sub { font-size: 1.1rem; margin-top: 2rem; }
 .projects { display: grid; gap: .9rem; }
@@ -282,6 +288,20 @@ html[data-theme="light"] .icon-sun { display: none; }
 .pubyear__label { font-family: var(--font-mono); font-size: .82rem; letter-spacing: .2em; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: .6rem; margin-bottom: 1rem; font-weight: 400; }
 .publist--full .pub__year { display: none; }
 .publist--full .pub { grid-template-columns: 1fr auto; }
+/* Publications intro: make the Google Scholar pointer stand out */
+.pubs-lede { font-size: clamp(1.25rem, 2.2vw, 1.6rem); color: var(--text-strong); font-family: var(--font-display); font-weight: 500; letter-spacing: -.01em; }
+.pubs-lede a { color: var(--accent); font-weight: 700; border-bottom: 2px solid color-mix(in oklab, var(--accent) 55%, transparent); padding-bottom: .05em; transition: border-color .2s, color .2s; white-space: nowrap; }
+.pubs-lede a::after { content: " \2197"; font-size: .85em; }
+.pubs-lede a:hover { border-bottom-color: var(--accent); }
+/* Compact publication entries */
+.publist--full { gap: .4rem; }
+.publist--full .pub { padding: .8rem 1.05rem; gap: 1rem; }
+.publist--full .pub__title { font-size: 1rem; margin-bottom: .2rem; }
+.publist--full .pub__authors { font-size: .88rem; margin-bottom: .05rem; }
+.publist--full .pub__venue { font-size: .84rem; }
+.pub__tags { display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; }
+.pub__tags .pub__topic { font-family: var(--font-mono); font-size: .64rem; color: var(--muted); white-space: nowrap; }
+.pubyear { margin-bottom: 1.8rem; }
 .empty { text-align: center; color: var(--muted); padding: 2rem 0; }
 
 /* ---------- people ---------- */
@@ -321,6 +341,11 @@ html[data-theme="light"] .icon-sun { display: none; }
 .edu { display: grid; gap: .4rem; margin: 0 0 1.4rem; border-left: 2px solid var(--accent); padding-left: 1rem; }
 .edu__deg { font-family: var(--font-mono); font-size: .74rem; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-right: .6rem; }
 .edu__detail { font-size: .92rem; }
+.alumni-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.2rem; margin-top: 1.2rem; }
+.alum { display: grid; gap: .45rem; align-content: start; }
+.alum .person__mono { font-size: 2rem; }
+.alum__name { font-family: var(--font-display); font-weight: 600; font-size: 1rem; margin: .2rem 0 0; color: var(--text-strong); }
+.alum__role { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0; }
 .alumni li { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); font-size: .94rem; }
 
 /* ---------- cv ---------- */
@@ -412,6 +437,7 @@ html[data-theme="light"] .icon-sun { display: none; }
   .section__head--row { flex-direction: column; align-items: start; }
   .pub { grid-template-columns: 1fr; }
   .pub__type { justify-self: start; }
+  .pub__tags { flex-direction: row; align-items: center; }
   .pub__year { display: none; }
   .tl { grid-template-columns: 1fr; gap: .35rem; }
   .footer__inner { grid-template-columns: 1fr 1fr; }
@@ -433,3 +459,32 @@ html[data-theme="light"] .icon-sun { display: none; }
   .nav, .bg-field, .cta, .mobile-menu, .pubtools { display: none; }
   body { background: #fff; color: #000; }
 }
+
+/* member cards: compact card, photo on top, text underneath */
+.people-grid { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.1rem; }
+.people-grid .person { padding: 1.1rem; gap: .7rem; }
+.people-grid .person__photo { width: 150px; }
+.people-grid .person__name { font-size: 1.15rem; margin-bottom: .1rem; }
+.people-grid .person__role { margin-bottom: .35rem; }
+.people-grid .person__focus { font-size: .9rem; margin-bottom: .45rem; }
+.people-grid .person__bio { font-size: .86rem; line-height: 1.55; margin-bottom: .5rem; }
+.people-grid .person__links { margin-bottom: 0; }
+@media (max-width: 560px) { .people-grid { grid-template-columns: 1fr; } }
+/* PI photo: frame hugs the image instead of stretching to the text height */
+.person--pi { align-items: start; }
+.person--pi .person__photo { align-self: start; }
+/* small icon links (Scholar, ORCID, LinkedIn) */
+.icon-link { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); color: var(--muted); transition: color .2s, border-color .2s, background .2s; }
+.icon-link svg { width: 17px; height: 17px; }
+.icon-link:hover { color: var(--accent); border-color: var(--accent); }
+.person__links, .pi-card__links { align-items: center; gap: .55rem; }
+/* titles show as typed, not in all caps */
+.person__role, .pi-card__role, .alum__role { text-transform: none; letter-spacing: .01em; font-family: var(--font-body); }
+.person__role, .pi-card__role { font-size: .9rem; font-weight: 500; }
+.alum__role { font-size: .82rem; }
+/* People page: member cards sit directly under the PI profile */
+.people-grid--team { margin-top: 1.4rem; }
+.section--tight-top { padding-top: .5rem; }
+.page-head--compact { padding-bottom: 0; }
+.page-head--compact .page-head__title { margin-bottom: 1.2rem; }
+.section--tight-top { padding-top: 0; }

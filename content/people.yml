@@ -6,7 +6,7 @@
 pi:
   name: "Qingchu Jin, PhD"
   name_native: "金擎初"
-  role: "Principal Investigator · Faculty Scientist I"
+  role: "Faculty Scientist I (Assistant Professor)"
   affiliation: "Center for Molecular Medicine, MaineHealth Institute for Research"
   photo: "static/img/qingchu-jin.png"
   email: "Qingchu.Jin@mainehealth.org"
@@ -17,12 +17,11 @@ pi:
   education:
     - {degree: "BS", detail: "Biomedical Engineering, Shanghai Jiao Tong University (上海交通大学)"}
     - {degree: "PhD", detail: "Biomedical Engineering, Johns Hopkins University School of Medicine"}
-    - {degree: "Research Scientist", detail: "Roux Institute at Northeastern University"}
   bio:
     - >
       Dr. Qingchu Jin is a Faculty Scientist I at the MaineHealth Institute for Research.
       He received his B.S. in Biomedical Engineering from Shanghai Jiao Tong University
-      (2013) and his Ph.D. from Johns Hopkins University School of Medicine in Biomedical
+      (2017) and his Ph.D. from Johns Hopkins University School of Medicine in Biomedical
       Engineering, in the field of computational modeling of cardiomyocyte
       electrophysiology (2021).
     - >
@@ -37,48 +36,46 @@ pi:
       research team.
 
 members:
+  - name: "Nisha Madavaprasad, MS"
+    role: "Data Analyst I"
+    photo: "static/img/nisha-madavaprasad.jpg"
+    links:
+      - {label: "LinkedIn", url: "https://www.linkedin.com/in/nisha-madhavaprasad"}
+    bio: >
+      Nisha Madavaprasad is a Data Analyst I and a recent M.S. graduate in Bioinformatics
+      from Northeastern University. She works with Dr. Jin to develop an AI model for
+      personalized prediction of treatment response in patients with hyponatremia. She
+      earned her B.E. in Biotechnology from Dayananda Sagar College of Engineering in
+      India. During her graduate studies, she completed a co-op at the Channing Laboratory,
+      part of Mass General Brigham, where she developed neural network models to predict
+      exacerbations in patients with COPD.
+
+  - name: "Grace Kalonji"
+    role: "Undergraduate Research Intern"
+    photo: "static/img/grace-kalonji.jpg"
+    bio: >
+      Grace Kalonji is an undergraduate at the University of Southern Maine (USM), pursuing
+      a B.S. in Computer Science with a minor in Artificial Intelligence. He is joining
+      Dr. Jin's lab at the MaineHealth Institute for Research as an undergraduate research
+      intern, working on a model that predicts intraoperative blood product utilization in
+      cardiothoracic surgery using preoperative features. At USM, he is a Mitchell
+      Scholar and a Promise Scholar and served as a teaching assistant for Data Structures.
+      Outside the classroom, he built Aegis, an AI-assisted platform that speeds up
+      vaccine and therapeutic discovery by pulling live evidence from PubMed and the Protein
+      Data Bank, and presented it at Maine Tech Connect. He has also developed a deep
+      learning model that classifies ADHD from EEG signals.
+
+# Former lab members: shown with photo, name and title only.
+alumni:
   - name: "Skyler Morse"
     role: "UMaine GSBSE Rotating Graduate Student"
     photo: "static/img/skyler-morse.jpg"
-    focus: "Real-time ML risk assessment for cardiothoracic ICU patients"
-    bio: >
-      Skyler Morse is a Biomedical Engineering Ph.D. student from UMaine GSBSE rotating in
-      the Jin Lab, where he is helping with the real-time machine-learning risk assessment
-      project for cardiothoracic ICU patients. He received his B.S. in Biomedical
-      Engineering from UMaine Orono in 2025 with minors in Anthropology, Bioinstrumentation,
-      and Mathematics. His research interests include computational and image analysis,
-      specifically of histology and MR images. Skyler is primarily a member of the
-      CompuMAINE lab at UMaine Orono, led by Dr. Andre Khalil, where he works on multiscale
-      anisotropic analysis of perivascular adipose tissue from abdominal aortic aneurysms,
-      in collaboration with Dr. Lucy Liaw at MHIR.
-
   - name: "Tabarak Al Musawi"
     role: "Tufts Maine Track Medical Student"
     photo: "static/img/tabarak-al-musawi.jpg"
-    focus: "Preoperative prediction of intraoperative transfusion need (HEART)"
-    bio: >
-      Tabarak Al Musawi is an MD candidate at the Tufts University School of Medicine in the
-      Maine Track program. She is part of the HEART project, working with Dr. Jin and Dr.
-      Hicks to develop a predictive AI model that uses preoperative variables to predict
-      intraoperative transfusion need. She earned her B.A. in Biochemistry with a minor in
-      Arabic at Bowdoin College, where she worked in Dr. Horch's lab characterizing the role
-      of the Toll receptor–Spaetzle ligand in neuroplasticity in the Mediterranean field
-      cricket. She then worked as a medical laboratory scientist at Mercy lab in Portland,
-      Maine.
-
   - name: "Patrick Doyle"
     role: "Tufts Maine Track Medical Student"
     photo: "static/img/patrick-doyle.jpg"
-    focus: "AI-driven readmission analytics for cardiothoracic ICU patients"
-    bio: >
-      Patrick is a medical student in the Tufts University School of Medicine's Maine Track
-      Program. He received his B.S. in Biology from Boston College and his M.S. from Tufts
-      University. Before medical school, Patrick worked at the Dana-Farber/Brigham Cancer
-      Center's Department of Radiation Oncology as a research coordinator, primarily on a
-      department-wide database and biorepository study. He is developing AI-driven
-      predictive analytics for readmission in cardiothoracic ICU patients.
-
-alumni: []
 
 # Appointments, awards, service — rendered as a compact CV panel.
 cv:

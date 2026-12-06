@@ -1,6 +1,7 @@
 # ---------------------------------------------------------------------------
-# Research programs. Each entry renders as a card on the home page and a
-# full section on research.html.
+# Research fields. Each field renders as a card on the home page and a
+# full section on research.html. Projects are listed under their field.
+# Optional: add a "figures:" list (src, title, caption) to show figures.
 # ---------------------------------------------------------------------------
 
 intro: >
@@ -14,96 +15,58 @@ intro: >
   predict, but phenotype samples, identify trajectories, and uncover mechanism. The Jin
   Lab works at the intersection of these domains.
 
-programs:
-  - id: "ai-health"
-    kicker: "Program 01"
-    title: "AI for Healthcare"
-    lede: "Multimodal, real-time machine learning that turns ICU data streams into decisions clinicians can trust."
+fields:
+  # ---- Research field 1 -------------------------------------------------------
+  - id: "translating-ai"
+    kicker: "Research field 01"
+    title: "Translating AI in Biomedicine"
+    lede: "Bringing AI into patient care and biomedical research: risk prediction after cardiac surgery, early-life prediction of childhood obesity, and treatment support for hyponatremia."
     accent: "cyan"
+    show_summary: false   # hide the lede + tag pills on the Research page (lede still shows on the home page card)
     body:
       - >
         Clinical data are complex, multimodal, and dynamic. Electronic health records,
-        physiological waveforms, laboratory measurements, and imaging together form a
-        longitudinal portrait of patient health. We develop multimodal, real-time machine
-        learning models that integrate these diverse data streams to assess patient risk
-        and monitor disease progression.
-      - >
-        A central focus is safe AI. Even highly accurate models are imperfect, and in
-        medicine a single incorrect decision can have serious consequences. We develop
-        approaches that incorporate uncertainty quantification and confidence estimation
-        at the individual patient level, so that predictions arrive with an honest
-        statement of how much they should be trusted.
-      - >
-        Beyond predicting outcomes, we build causal machine learning models that estimate
-        the effect of treatment strategies. Unlike predictive models that forecast what
-        will happen, causal models evaluate what may happen under different interventions —
-        moving AI closer to personalized treatment planning and real-world clinical
-        decision support.
-    tags: ["Multimodal ML", "Real-time inference", "Uncertainty quantification", "Causal inference", "Critical care"]
-    figure:
-      src: "static/img/fig-cardiac-surgery.png"
-      title: "Figure 1 — Cardiac surgery risk, multimodal vs. STS calculator"
-      caption: >
-        Performance comparison between the Roux–MMC multimodal model and the Society of
-        Thoracic Surgeons (STS) risk calculator for predicting postoperative outcomes in
-        cardiac surgery patients. The Roux–MMC model incorporates both preoperative and
-        intraoperative data, whereas the STS calculator uses preoperative variables only.
-        Discrimination is evaluated by area under the receiver operating characteristic
-        curve (AUROC).
+        physiological waveforms, laboratory results, medications, genetics, epigenetics,
+        imaging and clinical notes together form a longitudinal portrait of patient health.
+        We develop multimodal, real-time machine learning models that integrate these
+        diverse data streams to assess patient risk, monitor disease progression and help
+        clinicians make treatment decisions. Our current research focuses on clinical
+        applications after cardiac surgery, early prediction of childhood obesity risk, and
+        treatment of severe hyponatremia.
+    tags: ["Cardiac surgery", "Childhood obesity", "Hyponatremia", "Multimodal ML", "Causal inference", "Multi-omics"]
     projects:
-      - name: "HEART — Healthcare Enabled by Artificial Intelligence in Real Time"
-        where: "Cardiovascular ICU, Maine Medical Center"
-        detail: "Real-time multimodal monitoring of recovery after cardiac surgery, including readmission risk and intraoperative transfusion need."
-      - name: "Causal ML for severe hyponatremia"
-        where: "Medical ICU, Maine Medical Center"
+      - name: "HEART — predictive analytics in cardiac surgery patients"
+        short: "HEART"
+        detail: "Real-time multimodal monitoring of patients recovering from cardiac surgery, and early prediction of adverse events after surgery."
+      - name: "Childhood obesity — multi-omics prediction in early childhood"
+        short: "Childhood obesity"
+        detail: "Robust phenotyping of childhood growth patterns and discovery of predictive early-life multi-omics signatures."
+      - name: "AI-driven treatment suggestion tool for hyponatremia patient management"
+        short: "Hyponatremia"
         detail: "Hybrid AI + mechanistic models that predict post-treatment serum sodium to support correction strategies."
 
-  - id: "comp-bio"
-    kicker: "Program 02"
-    title: "Computational Biology"
-    lede: "Early-life multi-omics signatures that forecast developmental trajectories — and explain them."
+  # ---- Research field 2 -------------------------------------------------------
+  # PLACEHOLDER TEXT: please review and replace with your own description.
+  - id: "reliable-ai"
+    kicker: "Research field 02"
+    title: "Reliable AI Innovations"
+    lede: "New methods that make clinical AI more reliable, starting with uncertainty quantification when data are missing."
     accent: "amber"
+    show_summary: false   # hide the lede + tag pills on the Research page
     body:
       - >
-        We study developmental trajectories using early-life multi-omics data. A key
-        direction is modeling childhood obesity growth trajectories from early-life
-        multi-omics signatures: how do we robustly phenotype distinct growth trajectory
-        patterns, is there an early-life signature that predicts the future pattern, and
-        what is the mechanism behind it?
-      - >
-        To address these questions we assembled a wide spectrum of omics data from a
-        longitudinal cohort — genomics, methylation, transcriptomics, and lipidomics.
-        Accurate early prediction of growth pattern could enable proactive, personalized
-        lifestyle and pharmacological intervention before obesity is established.
-      - >
-        This work is conducted in collaboration with A*STAR in Singapore, the Roux
-        Institute at Northeastern University, and the Van Andel Institute, using the
-        GUSTO birth cohort dataset.
-    tags: ["Multi-omics integration", "DNA methylation", "Trajectory phenotyping", "Longitudinal models", "Metabolic health"]
-    figure:
-      src: "static/img/fig-growth-trajectory.png"
-      title: "Figure 3 — Predicting metabolic phenotype from day-10 methylation"
-      caption: >
-        Preliminary longitudinal analysis of 24 Trim28+/D9 heterozygous mutant mice. Obese
-        and lean phenotypes were defined at week 16 from lean and fat mass measurements.
-        Day-10 DNA methylation array data were used to predict later metabolic phenotype:
-        in a leave-one-out cross-validation framework, the first principal component of a
-        PCA on methylation correctly classified 21 of 24 mice.
+        Clinical AI tools are imperfect, and in medicine a single incorrect decision can
+        have serious consequences. We develop approaches to mitigate this by developing
+        methods and frameworks to estimate the uncertainty associated with the prediction
+        at the individual patient level. The predictive uncertainty has multiple sources
+        including missing values, model uncertainty and measurement uncertainty. Accounting
+        for these sources of uncertainty is essential to making clinical AI reliable enough
+        for use in routine patient care.
+    tags: ["Uncertainty quantification", "Missing data", "Reliable AI"]
     projects:
-      - name: "Growth trajectory phenotyping in the GUSTO cohort"
-        where: "A*STAR · Van Andel Institute · Roux Institute"
-        detail: "Robust phenotyping of childhood growth patterns and discovery of predictive early-life multi-omics signatures."
-
-# Cross-cutting figure shown alongside the hyponatremia project
-extra_figures:
-  - src: "static/img/fig-hyponatremia.png"
-    title: "Figure 2 — Treatment-effect modeling in severe hyponatremia"
-    caption: >
-      Predictive modeling of treatment effects in patients with severe hyponatremia. Left:
-      the longitudinal structure of the data, including sodium measurements before and after
-      treatment initiation. Right: performance of a hybrid model combining an AI model with a
-      mechanistic model, comparing predicted with observed change in serum sodium.
-    program: "ai-health"
+      - name: "Uncertainty quantification for missing values"
+        short: "Uncertainty for missing values"
+        detail: "Methods that estimate how missing or incomplete data affect the confidence of a model's predictions."
 
 approach:
   title: "How we work"

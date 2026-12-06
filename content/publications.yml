@@ -8,43 +8,101 @@
 highlight_authors: ["Q Jin", "Qingchu Jin"]
 
 note: >
-  A complete list is available on <a href="https://www.ncbi.nlm.nih.gov/myncbi/qingchu.jin.1/bibliography/public/">My NCBI</a>
-  and <a href="https://scholar.google.com/citations?user=v0mrZC4AAAAJ&hl=en">Google Scholar</a>.
+  A complete list is available on <a href="https://scholar.google.com/citations?user=v0mrZC4AAAAJ&hl=en">Google Scholar</a>.
 
 publications:
+  - title: "Early Stratification of Risk for Poor Neurological Outcome After Cardiac Arrest Is Improved with Processed EEG Data"
+    authors: "Q Jin, RR Riker, TL May, G Kshirsagar, H Williams, DJ Gagnon, DB Seder, RL Winslow"
+    venue: "Resuscitation 228, 111265"
+    year: 2026
+    type: journal
+    doi: "10.1016/j.resuscitation.2026.111265"
+    topic: "AI for Healthcare"
+    selected: true
+
+  - title: "PhysioFusion: A Multi-Modal Ensemble using Static Preoperative Variables and Time Series Intraoperative Data to Predict Adverse Events Following Cardiothoracic Surgery"
+    authors: "R Korutla, A Hicks, M Milosevic, D Kulkarni, F Mazhude, T Kelting, JB Rabb, Q Jin, R Kramer, D Sawyer, RL Winslow, S Amal"
+    venue: "medRxiv"
+    year: 2026
+    type: preprint
+    doi: "10.64898/2026.09.24.26363920"
+    note: "Accepted, Network Modeling Analysis in Health Informatics and Bioinformatics"
+    topic: "AI for Healthcare"
+
+  - title: "A Personalized Computational Framework for Assessing the Sufficiency of Partially Observed Data in Healthcare AI Models"
+    authors: "Q Jin, F Mazhude, JB Rabb, RS Kramer, DB Sawyer, RL Winslow"
+    venue: "arXiv:2607.09165"
+    year: 2026
+    type: preprint
+    doi: "10.48550/arXiv.2607.09165"
+    topic: "Reliable AI"
+    selected: true
+
+  - title: "Generative AI-Based Imputation to Preserve Data Fidelity and Enhance Outcome Prediction: A Multi-Institutional Study in Cardiac Surgery"
+    authors: "N Maddah, A Ramezani, Q Jin, J Wollborn, A Itoh, JB Rabb, F Mazhude, et al."
+    venue: "Research Square"
+    year: 2026
+    type: preprint
+    doi: "10.21203/rs.3.rs-8303629/v1"
+    note: "Under review (2nd round), npj Digital Medicine"
+    topic: "Reliable AI"
+
+  - title: "The HEART Interface: Visualizing Risk Score Uncertainty in the Cardiothoracic ICU"
+    authors: "M Nourani, L Nguyen, C Barry, Q Jin, M Tory"
+    venue: "Proceedings of the 31st International Conference on Intelligent User Interfaces (IUI '26), 1019–1036"
+    year: 2026
+    type: conference
+    doi: "10.1145/3742413.3789109"
+    topic: "AI for Healthcare"
+
   - title: "System and Method for Feature-Based Machine Learning (ML) Model Prediction"
     authors: "R Winslow, Q Jin"
     venue: "U.S. Patent Application No. 19/288,506"
-    year: 2025
+    year: 2026
     type: patent
-    selected: true
+    topic: "Reliable AI"
 
   - title: "Development and Validation of Machine Learning Models for Adverse Events after Cardiac Surgery"
-    authors: "Q Jin*, S Amal*, JB Rabb, et al."
+    authors: "Q Jin, S Amal, JB Rabb, F Mazhude, V Shivandi, RS Kramer, DB Sawyer, RL Winslow"
     venue: "medRxiv"
     year: 2025
     type: preprint
     doi: "10.1101/2025.02.24.25322811"
-    note: "*Equal contribution"
-    selected: true
+    note: "Accepted, npj Digital Medicine"
     topic: "AI for Healthcare"
+    selected: true
 
   - title: "A Hybrid Learning Framework for Predicting Post-Treatment Serum Sodium in Patients with Hyponatremia"
-    authors: "GB Kshirsagar, R Hayden, et al., Q Jin"
+    authors: "GB Kshirsagar, R Hayden, P Shah, C El Mouhayyar, S Kalim, S Nigwekar, RL Winslow, Q Jin"
     venue: "2025 IEEE EMBS International Conference on Biomedical and Health Informatics (BHI), 1–11"
     year: 2025
     type: conference
     doi: "10.1109/BHI67747.2025.11269505"
+    topic: "AI for Healthcare"
     selected: true
+
+  - title: "TRIM28-dependent Developmental Heterogeneity Determines Cancer Susceptibility through Distinct Epigenetic States"
+    authors: "I Panzeri, L Fagnocchi, S Apostle, et al., Q Jin, et al., JA Pospisilik"
+    venue: "Nature Cancer 6(2), 385–403"
+    year: 2025
+    type: journal
+    doi: "10.1038/s43018-024-00900-3"
+    topic: "Computational Biology"
+
+  - title: "Deep Learning Model and Multi Modal Late Fusion for Predicting Adverse Events Following Cardiothoracic Surgery in the ICU Using STS Data and Time Series Intraoperative Data"
+    authors: "R Korutla, A Hicks, M Milosevic, D Kulkarni, F Mazhude, M Mortazawy, et al."
+    venue: "medRxiv"
+    year: 2024
+    type: preprint
+    doi: "10.1101/2024.09.04.24312980"
     topic: "AI for Healthcare"
 
   - title: "Predictive Analytics in Cardiothoracic Care: Enhancing Outcomes with the Healthcare Enabled by Artificial Intelligence in Real Time (HEART) Project"
-    authors: "F Mazhude, RS Kramer, A Hicks, Q Jin, et al."
+    authors: "F Mazhude, RS Kramer, A Hicks, Q Jin, M Tory, JB Rabb, M Nourani, et al."
     venue: "Journal of Maine Medical Center 6(2), 11"
     year: 2024
     type: journal
     doi: "10.46804/2641-2225.1195"
-    selected: true
     topic: "AI for Healthcare"
 
   - title: "Applications of AI in Multi-modal Imaging for Cardiovascular Disease"
@@ -61,11 +119,10 @@ publications:
     year: 2023
     type: journal
     doi: "10.1016/j.bpj.2023.09.001"
-    selected: true
     topic: "Cardiac Electrophysiology"
 
   - title: "Computational Signatures for Post-cardiac Arrest Trajectory Prediction: Importance of Early Physiological Time Series"
-    authors: "BH Kim*, HT Nguyen*, Q Jin*, et al."
+    authors: "HB Kim*, HT Nguyen*, Q Jin*, S Tamby, TG Romer, E Sung, R Liu, et al."
     venue: "Anaesthesia Critical Care & Pain Medicine 41(1), 101015"
     year: 2022
     type: journal
@@ -79,5 +136,5 @@ publications:
     year: 2021
     type: journal
     doi: "10.1371/journal.pcbi.1009536"
-    selected: true
     topic: "Cardiac Electrophysiology"
+    selected: true

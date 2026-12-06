@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ 'static/css/style.css' | asset }}">
+<link rel="stylesheet" href="{{ 'static/css/style.css' | asset }}?v={{ now.strftime('%Y%m%d%H%M%S') }}">
 <link rel="icon" href="{{ 'static/img/favicon.svg' | asset }}" type="image/svg+xml">
 <script>
   // Set the theme before first paint to avoid a flash.
@@ -44,7 +44,7 @@
       </span>
       <span class="brand__text">
         <span class="brand__name">{{ site.lab_name }}</span>
-        <span class="brand__sub">{{ site.institution }}</span>
+        <span class="brand__sub"><span class="brand__dept">{{ site.department }}</span><span class="brand__sep" aria-hidden="true"> | </span><span class="brand__inst">{{ site.institution }}</span></span>
       </span>
     </a>
 
@@ -98,7 +98,7 @@
     <div class="footer__col">
       <h3>Contact</h3>
       <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a><br>
-      <a href="tel:{{ site.contact.phone }}">{{ site.contact.phone }}</a>
+      <a href="mailto:{{ site.contact.email_secondary }}">{{ site.contact.email_secondary }}</a>
     </div>
     <div class="footer__col">
       <h3>Affiliations</h3>

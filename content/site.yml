@@ -7,13 +7,12 @@ lab_name: "Jin Lab"
 lab_name_short: "JIN LAB"
 tagline: "Trustworthy AI for the bedside and the bench."
 hero_lines:                     # each line is animated in one after another
-  - "Trustworthy AI"
-  - "for medicine"
-  - "and biology."
+  - "Reliable AI"
+  - "for Healthcare"
 hero_blurb: >
-  We build computational frameworks that are not only accurate, but safe,
-  interpretable, and biologically meaningful — machine learning that clinicians
-  can act on, and models that explain the biology underneath.
+  Our lab does two things. We build AI tools to help clinicians solve real
+  problems in patient care. And, we develop new methods to make clinical AI
+  more reliable.
 institution: "MaineHealth Institute for Research"
 institution_url: "https://mhir.org/"
 department: "Center for Molecular Medicine"
@@ -23,9 +22,8 @@ legacy_page: "https://mhir.org/center-for-molecular-medicine/labs-staff/qingchu-
 # Base URL path the site is served from.
 # "" for a custom domain or user/org page (jinlab.org, <user>.github.io)
 # "/repo-name" for a GitHub project page (<user>.github.io/repo-name)
-
-base_url: "/Lab-website"
-site_url: "https://jin-lab-healthai.github.io"
+base_url: ""
+site_url: "https://qingchujin.github.io"
 
 meta:
   description: >
@@ -37,7 +35,8 @@ meta:
   og_image: "static/img/qingchu-jin.png"
 
 contact:
-  email: "Qingchu.Jin@mainehealth.org"
+  email: "qingchu.jin@mainehealth.org"            # primary
+  email_secondary: "qingchu.jin@maine.edu"
   phone: "207.396.8100"
   address_lines:
     - "MaineHealth Institute for Research"
@@ -80,4 +79,4 @@ collaborators:
   - {name: "Johns Hopkins University", detail: "Institute for Computational Medicine"}
   - {name: "UMaine GSBSE", detail: "Graduate training in biomedical engineering"}
 
-footer_note: "Built as a static site — fork it, edit the YAML, push."
+footer_note: ""   # small note in the footer, lower right (empty = none)

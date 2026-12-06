@@ -151,8 +151,9 @@ python3 build.py --serve
 ```
 
 Then open <http://localhost:8000> in your browser. Press **Control + C** in
-Terminal to stop it. Edit a file in `content/`, re-run the last command, and
-reload the page to see the change.
+Terminal to stop it. Leave it running while you work: each time you save a
+file in `content/`, the site rebuilds and the open page refreshes by itself.
+If you made a YAML typo, Terminal shows the error; fix it and save again.
 
 The `_site` folder that appears is generated output. Never edit anything in
 it; your changes there are thrown away on the next build.

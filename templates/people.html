@@ -2,15 +2,15 @@
 {% block title %}People{% endblock %}
 
 {% block content %}
+{% from "_icons.html" import icon_links %}
 
-<section class="page-head">
+<section class="page-head page-head--compact">
   <div class="wrap">
-    <p class="kicker reveal">People</p>
-    <h1 class="page-head__title reveal" style="--d: .08s">A new lab, built around clinical questions.</h1>
+    <h1 class="page-head__title reveal">People</h1>
   </div>
 </section>
 
-<section class="section">
+<section class="section section--tight-top">
   <div class="wrap">
     <article class="person person--pi reveal" id="{{ people.pi.name | slug }}">
       <div class="person__photo person__photo--lg">
@@ -24,7 +24,7 @@
 
         <div class="person__links">
           <a href="mailto:{{ people.pi.email }}">{{ people.pi.email }}</a>
-          {% for l in people.pi.links %}<a href="{{ l.url }}" rel="noopener">{{ l.label }} ↗</a>{% endfor %}
+          {{ icon_links(people.pi.links) }}
         </div>
 
         <ul class="edu">
@@ -36,17 +36,8 @@
         {% for para in people.pi.bio %}<p>{{ para }}</p>{% endfor %}
       </div>
     </article>
-  </div>
-</section>
 
-<section class="section section--alt">
-  <div class="wrap">
-    <header class="section__head reveal">
-      <p class="kicker">Members</p>
-      <h2 class="section__title">Students & trainees</h2>
-    </header>
-
-    <div class="people-grid">
+    <div class="people-grid people-grid--team">
       {% for m in people.members %}
       <article class="person reveal" id="{{ m.name | slug }}" style="--d: {{ loop.index0 * 0.08 }}s">
         <div class="person__photo">
@@ -59,8 +50,13 @@
         <div class="person__body">
           <h3 class="person__name">{{ m.name }}</h3>
           <p class="person__role">{{ m.role }}</p>
-          <p class="person__focus">{{ m.focus }}</p>
+          {% if m.get('focus') %}<p class="person__focus">{{ m.focus }}</p>{% endif %}
           <p class="person__bio">{{ m.bio }}</p>
+          {% if m.get('links') %}
+          <div class="person__links">
+            {{ icon_links(m.links) }}
+          </div>
+          {% endif %}
         </div>
       </article>
       {% endfor %}
@@ -68,11 +64,21 @@
 
     {% if people.alumni %}
     <h3 class="section__sub">Alumni</h3>
-    <ul class="alumni">
+    <div class="alumni-grid">
       {% for a in people.alumni %}
-      <li><span>{{ a.name }}</span><span>{{ a.role }}</span><span>{{ a.now }}</span></li>
+      <div class="alum reveal" style="--d: {{ loop.index0 * 0.06 }}s">
+        <div class="person__photo">
+          {% if a.get('photo') %}
+          <img src="{{ a.photo | asset }}" alt="{{ a.name }}" loading="lazy">
+          {% else %}
+          <span class="person__mono">{{ a.name | initials }}</span>
+          {% endif %}
+        </div>
+        <p class="alum__name">{{ a.name }}</p>
+        <p class="alum__role">{{ a.role }}</p>
+      </div>
       {% endfor %}
-    </ul>
+    </div>
     {% endif %}
   </div>
 </section>

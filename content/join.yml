@@ -14,21 +14,12 @@ openings:
       Multimodal and real-time clinical machine learning, uncertainty quantification, or
       causal inference for treatment strategies. Strong Python and a track record of
       first-author work expected. Clinical data experience welcome but not required.
-  - title: "Graduate Students"
-    status: "Rotations welcome"
-    detail: >
-      Through UMaine GSBSE and affiliated programs. Projects span ICU time-series
-      modeling and early-life multi-omics trajectory analysis.
-  - title: "Medical Students & Residents"
+  - title: "Research Assistant"
     status: "Open"
     detail: >
-      Short, well-scoped projects within the HEART program — from preoperative risk
-      prediction to readmission analytics — designed to finish as a paper.
-  - title: "Undergraduate & Summer Researchers"
-    status: "Open"
-    detail: >
-      Through the MHIR Summer Undergraduate Research Program and direct arrangements.
-      Programming experience in Python or R is the main prerequisite.
+      Support the lab's clinical AI projects, including data preparation, analysis and
+      model development for studies in cardiac surgery, childhood obesity and
+      hyponatremia. Experience with Python or R is helpful.
 
 what_we_look_for:
   - "Curiosity about the clinical or biological question, not only the model."

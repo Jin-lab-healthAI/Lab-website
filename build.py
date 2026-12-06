@@ -5,7 +5,7 @@ Reads YAML from content/, renders Jinja2 templates from templates/,
 copies static/ verbatim, and writes everything to _site/.
 
     python build.py            # build once into _site/
-    python build.py --serve    # build, then serve on http://localhost:8000
+    python build.py --serve    # build, serve on http://localhost:8000, rebuild on save
 
 Everything a non-developer needs to change lives in content/*.yml.
 """
@@ -147,22 +147,140 @@ def build() -> None:
     print(f"built {len(PAGES)} pages into {OUT.relative_to(ROOT)}/")
 
 
+# --- Local preview server -------------------------------------------------
+# Used only by `python build.py --serve`. The deploy build (`python build.py`)
+# never runs this code, so nothing below ends up on the live site.
+
+WATCHED = (CONTENT, TEMPLATES, STATIC)
+
+# Tiny script added to pages *only while previewing*: it asks the server every
+# second whether the site was rebuilt, and reloads the page when it was.
+LIVE_RELOAD = b"""<script>
+(function () {
+  var seen = null;
+  setInterval(function () {
+    fetch("/__build_id", {cache: "no-store"})
+      .then(function (r) { return r.text(); })
+      .then(function (id) { if (seen === null) seen = id; else if (id !== seen) location.reload(); })
+      .catch(function () {});
+  }, 1000);
+})();
+</script>
+"""
+
+
+def snapshot() -> dict:
+    """Modification time of every file the site is built from."""
+    files = {}
+    for folder in WATCHED:
+        for path in folder.rglob("*"):
+            if path.is_file() and path.name != ".DS_Store":
+                try:
+                    files[str(path)] = path.stat().st_mtime
+                except FileNotFoundError:
+                    pass
+    return files
+
+
+def safe_build() -> bool:
+    """Build, but report errors (e.g. a YAML typo) instead of stopping the server."""
+    try:
+        build()
+        return True
+    except SystemExit as exc:
+        print(f"\n!! build failed: {exc}\n   Fix the file and save again.\n")
+    except Exception as exc:  # noqa: BLE001 - show any error, keep serving
+        print(f"\n!! build failed: {type(exc).__name__}: {exc}\n   Fix the file and save again.\n")
+    return False
+
+
 def serve(port: int = 8000) -> None:
-    import functools
     import http.server
     import socketserver
+    import threading
+    import time
 
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(OUT))
-    with socketserver.TCPServer(("", port), handler) as httpd:
+    state = {"build_id": str(time.time())}
+    lock = threading.Lock()
+
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=str(OUT), **kwargs)
+
+        def log_message(self, *args):  # keep the Terminal quiet
+            pass
+
+        def end_headers(self):
+            self.send_header("Cache-Control", "no-store")
+            super().end_headers()
+
+        def do_GET(self):
+            path = self.path.split("?", 1)[0].split("#", 1)[0]
+            if path == "/__build_id":
+                return self._send(state["build_id"].encode(), "text/plain")
+            if path.endswith("/"):
+                path += "index.html"
+            if path.endswith(".html"):
+                with lock:
+                    file = OUT / path.lstrip("/")
+                    if file.is_file():
+                        body = file.read_bytes()
+                        if b"</body>" in body:
+                            body = body.replace(b"</body>", LIVE_RELOAD + b"</body>", 1)
+                        else:
+                            body += LIVE_RELOAD
+                        return self._send(body, "text/html; charset=utf-8")
+            with lock:
+                return super().do_GET()
+
+        def _send(self, body: bytes, ctype: str):
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    def watch():
+        before = snapshot()
+        while True:
+            time.sleep(0.5)
+            now = snapshot()
+            if now != before:
+                time.sleep(0.2)  # let the editor finish saving
+                now = snapshot()
+                changed = sorted(
+                    Path(f).relative_to(ROOT).as_posix()
+                    for f in set(now) | set(before)
+                    if now.get(f) != before.get(f)
+                )
+                print(f"\nchanged: {', '.join(changed[:5])}{' ...' if len(changed) > 5 else ''}")
+                with lock:
+                    ok = safe_build()
+                if ok:
+                    state["build_id"] = str(time.time())
+                    print("rebuilt - open pages refresh themselves")
+                before = now
+
+    threading.Thread(target=watch, daemon=True).start()
+
+    socketserver.TCPServer.allow_reuse_address = True
+    with socketserver.ThreadingTCPServer(("", port), Handler) as httpd:
+        httpd.daemon_threads = True
         print(f"serving http://localhost:{port}  (Ctrl-C to stop)")
-        httpd.serve_forever()
+        print("watching content/, templates/ and static/ - save a file and the page updates")
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            print("\nstopped")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--serve", action="store_true", help="serve _site/ after building")
+    ap.add_argument("--serve", action="store_true", help="serve _site/ after building, rebuild on save")
     ap.add_argument("--port", type=int, default=8000)
     args = ap.parse_args()
-    build()
     if args.serve:
+        safe_build()
         serve(args.port)
+    else:
+        build()

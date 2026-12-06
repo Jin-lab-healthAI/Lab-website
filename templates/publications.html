@@ -6,8 +6,7 @@
 <section class="page-head">
   <div class="wrap">
     <p class="kicker reveal">Publications</p>
-    <h1 class="page-head__title reveal" style="--d: .08s">{{ publications | length }} entries, newest first.</h1>
-    <p class="page-head__lede reveal" style="--d: .16s">{{ pubs.note | safe }}</p>
+    <p class="page-head__lede pubs-lede reveal" style="--d: .16s">{{ pubs.note | safe }}</p>
 
     <div class="pubtools reveal" style="--d: .24s">
       <div class="filters" role="group" aria-label="Filter by type">
@@ -42,14 +41,17 @@
             </h3>
             <p class="pub__authors">{{ p.authors | highlight(pubs.highlight_authors) }}</p>
             <p class="pub__venue">{{ p.venue }}{% if p.get('note') %} <span class="pub__note">· {{ p.note }}</span>{% endif %}</p>
+            {% if p.get('pdf') or p.get('code') %}
             <div class="pub__meta">
-              {% if p.get('doi') %}<a class="pub__doi" href="https://doi.org/{{ p.doi }}" rel="noopener">doi:{{ p.doi }}</a>{% endif %}
               {% if p.get('pdf') %}<a href="{{ p.pdf }}" rel="noopener">PDF</a>{% endif %}
               {% if p.get('code') %}<a href="{{ p.code }}" rel="noopener">Code</a>{% endif %}
-              {% if p.get('topic') %}<span class="pub__topic">{{ p.topic }}</span>{% endif %}
             </div>
+            {% endif %}
           </div>
-          <span class="pub__type pub__type--{{ p.type }}">{{ p.type }}</span>
+          <div class="pub__tags">
+            <span class="pub__type pub__type--{{ p.type }}">{{ p.type }}</span>
+            {% if p.get('topic') %}<span class="pub__topic">{{ p.topic }}</span>{% endif %}
+          </div>
         </li>
         {% endfor %}
       </ol>

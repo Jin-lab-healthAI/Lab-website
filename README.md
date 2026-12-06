@@ -28,7 +28,7 @@ cd jin-lab-website
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-python build.py --serve      # → http://localhost:8000
+python build.py --serve      # → http://localhost:8000, rebuilds + reloads on save
 ```
 
 `python build.py` alone writes the site to `_site/` and exits. `_site/` is
