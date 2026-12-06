@@ -21,6 +21,9 @@
           <span class="badge">{{ o.status }}</span>
         </header>
         <p>{{ o.detail }}</p>
+        {% if o.get('apply_url') %}
+        <a class="btn btn--primary btn--sm opening__apply" href="{{ o.apply_url }}" target="_blank" rel="noopener">Apply<span class="btn__arrow">↗</span></a>
+        {% endif %}
       </article>
       {% endfor %}
     </div>

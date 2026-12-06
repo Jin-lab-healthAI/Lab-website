@@ -488,3 +488,8 @@ html[data-theme="light"] .icon-sun { display: none; }
 .page-head--compact { padding-bottom: 0; }
 .page-head--compact .page-head__title { margin-bottom: 1.2rem; }
 .section--tight-top { padding-top: 0; }
+/* Apply button on each opening */
+.opening { display: flex; flex-direction: column; }
+.opening__apply { align-self: flex-start; margin-top: auto; }
+.opening p { margin-bottom: 1.1rem; }
+.btn--sm { padding: .55rem 1.1rem; font-size: .88rem; }
