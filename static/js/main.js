@@ -4,17 +4,6 @@
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---- theme toggle (persisted) ---- */
-  var root = document.documentElement;
-  var toggle = document.getElementById('theme-toggle');
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('jinlab-theme', next); } catch (e) {}
-    });
-  }
-
   /* ---- sticky nav state + scroll progress ---- */
   var nav = document.getElementById('nav');
   var bar = document.getElementById('nav-progress');
