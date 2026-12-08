@@ -5,7 +5,7 @@
 
 lab_name: "Jin Lab"
 lab_name_short: "JIN LAB"
-tagline: "Trustworthy AI for the bedside and the bench."
+tagline: "Reliable AI for Healthcare"
 hero_lines:                     # each line is animated in one after another
   - "Reliable AI"
   - "for Healthcare"
@@ -23,13 +23,13 @@ legacy_page: "https://mhir.org/center-for-molecular-medicine/labs-staff/qingchu-
 # "" for a custom domain or user/org page (jinlab.org, <user>.github.io)
 # "/repo-name" for a GitHub project page (<user>.github.io/repo-name)
 base_url: ""
-site_url: "https://qingchujin.github.io"
+site_url: "https://jin-lab-healthai.github.io/Lab-website"
 
 meta:
   description: >
-    The Jin Lab at the MaineHealth Institute for Research develops trustworthy
-    machine learning for critical care, cardiovascular surgery, and multi-omics
-    developmental biology.
+    The Jin Lab at the MaineHealth Institute for Research builds reliable AI
+    for healthcare: AI tools that help clinicians solve real problems in
+    patient care, and new methods that make clinical AI more reliable.
   keywords: "machine learning, critical care, cardiac surgery, causal inference, uncertainty quantification, multi-omics, MaineHealth"
   author: "Qingchu Jin"
   og_image: "static/img/qingchu-jin.png"
